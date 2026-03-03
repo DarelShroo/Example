@@ -25,11 +25,11 @@ public class ExcelReportService {
         this.reportRepository = reportRepository;
     }
 
-    public void writeReport(OutputStream outputStream, Boolean includeData) throws IOException {
+    public void writeReport(OutputStream outputStream) throws IOException {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String generatedBy = authentication != null ? authentication.getName() : "anonymous";
 
-        List<ReportRow> rows = reportRepository.findMonthlySummary(includeData);
+        List<ReportRow> rows = reportRepository.findMonthlySummary();
 
         try (XSSFWorkbook workbook = new XSSFWorkbook()) {
             XSSFSheet sheet = workbook.createSheet("informe");

@@ -2,11 +2,6 @@
 
 Ejemplo completo (Java 17 + Spring Boot 3) para exponer `GET /api/reports/xlsx` y descargar un `.xlsx` usando `StreamingResponseBody`, **sin perder el contexto de seguridad** en el hilo asíncrono.
 
-El endpoint soporta tres escenarios y en todos descarga Excel:
-- `GET /api/reports/xlsx?includeData=true` → Excel con datos.
-- `GET /api/reports/xlsx?includeData=false` → Excel sin datos (solo metadatos + cabecera).
-- `GET /api/reports/xlsx` (sin parámetro) → Excel con comportamiento por defecto.
-
 ## Puntos clave del ejemplo
 
 1. **Filtro de seguridad JWT de ejemplo** (`JwtAuthenticationFilter`)
@@ -23,11 +18,10 @@ El endpoint soporta tres escenarios y en todos descarga Excel:
    - Spring MVC usa este executor para `StreamingResponseBody`.
    - Así, el hilo que escribe el stream mantiene `SecurityContext` (usuario/token).
 
-4. **Test de integración** (`ReportControllerIT`)
+4. **Test JUnit** (`ReportControllerTest`)
    - Invoca el endpoint con token `Bearer juan|REPORTS`.
-   - Cubre tres casos: con datos, sin datos y sin parámetros.
-   - Verifica respuesta async y tipo de contenido en los tres casos.
-   - Abre el XLSX y valida el contenido esperado, incluyendo `Generado por = juan`.
+   - Verifica respuesta async y tipo de contenido.
+   - Abre el XLSX y valida que en metadatos se grabó `Generado por = juan`, demostrando que el contexto llegó al hilo de streaming.
 
 ## Ejecutar
 
@@ -43,8 +37,8 @@ curl -v -H "Authorization: Bearer juan|REPORTS" \
   -o informe-mensual.xlsx
 ```
 
-## Tests de integración
+## Test
 
 ```bash
-mvn verify
+mvn test
 ```

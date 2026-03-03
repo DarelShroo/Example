@@ -5,17 +5,12 @@ import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.Collections;
 import java.util.List;
 
 @Repository
 public class ReportRepository {
 
-    public List<ReportRow> findMonthlySummary(Boolean includeData) {
-        if (Boolean.FALSE.equals(includeData)) {
-            return Collections.emptyList();
-        }
-
+    public List<ReportRow> findMonthlySummary() {
         return List.of(
                 new ReportRow(1L, "Acme Corp", new BigDecimal("1120.50"), LocalDate.of(2024, 12, 3)),
                 new ReportRow(2L, "Globex", new BigDecimal("980.00"), LocalDate.of(2024, 12, 7)),
